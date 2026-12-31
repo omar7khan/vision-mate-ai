@@ -9,7 +9,7 @@ export function StepHeading({ children }: { children: React.ReactNode }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => heading.current?.focus(), []);
   return (
-    <h1 ref={heading} tabIndex={-1} className="text-3xl font-bold outline-none">
+    <h1 ref={heading} tabIndex={-1} className="text-3xl font-bold shadow-none! outline-none">
       {children}
     </h1>
   );

@@ -100,6 +100,27 @@ const en = {
     notFound: (name: string) => `I cannot see this in the photo: ${name}.`,
     unsure: "I am not sure. Move a little closer and take another photo.",
   },
+  cash: {
+    photoTitle: "Take a photo of your cash",
+    advice: "Lay the notes flat, with no note on top of another. This app cannot check if a note is genuine.",
+    looking: "Counting your cash",
+    total: (amount: string) => `${amount} rupees in total:`,
+    group: (value: number, count: number) =>
+      count === 1 ? `one note of ${value}` : `${count} notes of ${value}`,
+    stop: ".",
+    unclear: (count: number) =>
+      `${count === 1 ? "One note is" : `${count} notes are`} unclear, so the total may be incomplete. Please take another photo.`,
+    maybeIncomplete: "The total may be incomplete.",
+    allUnclear: "I can see notes, but I cannot read them. Move closer and take another photo.",
+    noNotes: "I cannot see any Pakistani banknotes in the photo.",
+    unsure: "I am not sure about these notes. Spread them out and take another photo.",
+    expectedLabel: "How much should there be? (optional)",
+    compare: "Compare",
+    badAmount: "Please type the amount in numbers.",
+    match: "This matches the amount you expected.",
+    short: (amount: string) => `This is ${amount} rupees short.`,
+    extra: (amount: string) => `This is ${amount} rupees extra.`,
+  },
 };
 
 export type Strings = typeof en;
@@ -174,6 +195,26 @@ const ur: Strings = {
     several: (count) => `ایسی ${count} چیزیں نظر آ رہی ہیں۔ یہ سب سے واضح ہے۔`,
     notFound: (name) => `یہ چیز تصویر میں نظر نہیں آ رہی: ${name}۔`,
     unsure: "مجھے یقین نہیں ہے۔ تھوڑا قریب جا کر ایک اور تصویر لیں۔",
+  },
+  cash: {
+    photoTitle: "اپنی رقم کی تصویر لیں",
+    advice: "نوٹ سیدھے رکھیں، ایک دوسرے کے اوپر نہ ہوں۔ یہ ایپ نہیں بتا سکتی کہ نوٹ اصلی ہے یا نہیں۔",
+    looking: "رقم گنی جا رہی ہے",
+    total: (amount) => `کل ${amount} روپے:`,
+    group: (value, count) => (count === 1 ? `${value} کا ایک نوٹ` : `${value} کے ${count} نوٹ`),
+    stop: "۔",
+    unclear: (count) =>
+      `${count === 1 ? "ایک نوٹ واضح نہیں ہے" : `${count} نوٹ واضح نہیں ہیں`}، اس لیے کل رقم ادھوری ہو سکتی ہے۔ ایک اور تصویر لیں۔`,
+    maybeIncomplete: "کل رقم ادھوری ہو سکتی ہے۔",
+    allUnclear: "نوٹ نظر آ رہے ہیں، لیکن پڑھے نہیں جا رہے۔ قریب سے ایک اور تصویر لیں۔",
+    noNotes: "تصویر میں کوئی پاکستانی نوٹ نظر نہیں آ رہا۔",
+    unsure: "مجھے ان نوٹوں کا یقین نہیں ہے۔ نوٹ الگ الگ رکھ کر ایک اور تصویر لیں۔",
+    expectedLabel: "کتنی رقم ہونی چاہیے؟ (ضروری نہیں)",
+    compare: "موازنہ کریں",
+    badAmount: "رقم ہندسوں میں لکھیں۔",
+    match: "رقم پوری ہے۔",
+    short: (amount) => `${amount} روپے کم ہیں۔`,
+    extra: (amount) => `${amount} روپے زیادہ ہیں۔`,
   },
 };
 

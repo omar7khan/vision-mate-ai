@@ -29,3 +29,24 @@ export const findSchema = z.object({
   search_tip: z.string().describe("If not found, one short sentence on where to point next."),
 });
 export type FindReply = z.infer<typeof findSchema>;
+
+export const cashSchema = z.object({
+  photo_problem: photoProblem,
+  notes: z
+    .array(
+      z.object({
+        denomination: z
+          .number()
+          .int()
+          .describe("Value in rupees: 10, 20, 50, 75, 100, 500, 1000 or 5000."),
+      }),
+    )
+    .describe("One entry for each separate banknote you can read. No totals."),
+  unreadable_count: z
+    .number()
+    .int()
+    .min(0)
+    .describe("How many banknotes are visible but cannot be read with certainty."),
+  confidence,
+});
+export type CashReply = z.infer<typeof cashSchema>;

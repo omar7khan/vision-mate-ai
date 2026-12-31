@@ -34,3 +34,13 @@ These changes came from reviewing version 1 while writing the code. They did not
 | The landmark is a full phrase, such as "نیلے کپ کے پاس". | Urdu words change before "کے پاس", so joining separate words in code gives wrong grammar. |
 | Added rules for similar objects, the meaning of each confidence level, and what to do when unsure. | Section 5 of the brief asks for them. |
 | Added two examples, one found and one not found. | "Not found" should look like a normal, acceptable answer. |
+
+## Cash Checker
+
+### Version 1 (written while building the feature, before any photo tests)
+
+This is the text of `cashPrompt` in `lib/prompts.ts`. The comment above it explains each rule. The main choices are:
+
+- The AI lists each note and never adds. Our tested code calculates the total.
+- An unclear note is counted as unreadable, not guessed.
+- The AI must read the printed number, not decide from colour.
