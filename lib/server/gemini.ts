@@ -6,7 +6,11 @@ import { z } from "zod";
 import { AppError, type ErrorCode } from "../errors";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-const DEFAULT_TTS_MODEL = "gemini-3.8-flash-lite-tts";
+
+// The free tier allows only 3 speech requests a minute for each model, so the
+// second model is used when the first one has reached its limit or is slow.
+const TTS_MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"];
+const TTS_TIMEOUT_MS = 15_000;
 
 // Two attempts of 25 seconds fit inside the 60 second limit of each route.
 const ATTEMPTS = 2;
@@ -96,23 +100,26 @@ export async function askGemini<T>(
 /** Turns text into spoken WAV audio. The model detects the language itself. */
 export async function speakWithGemini(text: string): Promise<Buffer> {
   const client = createClient();
-  try {
-    const reply = await client.interactions.create(
-      {
-        model: process.env.GEMINI_TTS_MODEL?.trim() || DEFAULT_TTS_MODEL,
-        store: false,
-        input: text,
-        response_format: { type: "audio" },
-        generation_config: { speech_config: [{ voice: "Kore" }] },
-      },
-      { timeout: TIMEOUT_MS, maxRetries: 0 },
-    );
-    if (!reply.output_audio?.data) throw new AppError("invalid_reply");
-    return Buffer.from(reply.output_audio.data, "base64");
-  } catch (error) {
-    if (error instanceof AppError) throw error;
-    const code = toErrorCode(error);
-    console.error(`Gemini speech failed: ${code}`);
-    throw new AppError(code);
+  let problem: ErrorCode = "server";
+
+  for (const model of TTS_MODELS) {
+    try {
+      const reply = await client.interactions.create(
+        {
+          model,
+          store: false,
+          input: text,
+          response_format: { type: "audio" },
+          generation_config: { speech_config: [{ voice: "Kore" }] },
+        },
+        { timeout: TTS_TIMEOUT_MS, maxRetries: 0 },
+      );
+      if (reply.output_audio?.data) return Buffer.from(reply.output_audio.data, "base64");
+      problem = "invalid_reply";
+    } catch (error) {
+      problem = toErrorCode(error);
+    }
+    console.error(`Gemini speech failed with ${model}: ${problem}`);
   }
+  throw new AppError(problem);
 }

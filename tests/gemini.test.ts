@@ -8,7 +8,7 @@ vi.mock("@google/genai", () => ({
   },
 }));
 
-import { askGemini, parseReply, toErrorCode } from "../lib/server/gemini";
+import { askGemini, parseReply, speakWithGemini, toErrorCode } from "../lib/server/gemini";
 
 const schema = z.object({ found: z.boolean() });
 const prompt = { system: "rules", user: "task" };
@@ -70,5 +70,22 @@ describe("askGemini", () => {
     vi.stubEnv("GEMINI_API_KEY", "");
     await expect(askGemini(prompt, schema)).rejects.toMatchObject({ code: "server" });
     expect(create).not.toHaveBeenCalled();
+  });
+});
+
+describe("speakWithGemini", () => {
+  const audio = { output_audio: { data: Buffer.from("sound").toString("base64") } };
+
+  it("uses the second speech model when the first has reached its limit", async () => {
+    create.mockRejectedValueOnce({ status: 429 });
+    create.mockResolvedValueOnce(audio);
+    expect((await speakWithGemini("سلام")).toString()).toBe("sound");
+    expect(create.mock.calls[0][0].model).not.toBe(create.mock.calls[1][0].model);
+  });
+
+  it("reports the problem when both models fail", async () => {
+    create.mockRejectedValue({ status: 429 });
+    await expect(speakWithGemini("سلام")).rejects.toMatchObject({ code: "quota" });
+    expect(create).toHaveBeenCalledTimes(2);
   });
 });

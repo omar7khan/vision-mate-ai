@@ -121,6 +121,22 @@ const en = {
     short: (amount: string) => `This is ${amount} rupees short.`,
     extra: (amount: string) => `This is ${amount} rupees extra.`,
   },
+  read: {
+    photoTitle: "Take a photo of the text",
+    advice: "Hold the phone flat above the page, about 30 centimetres away.",
+    looking: "Reading the text",
+    readAll: "Read everything",
+    unclearWord: "unclear",
+    someUnclear: "Some parts are unclear.",
+    medicine: "This is only what is printed. Please confirm with a pharmacist.",
+    noText: "I cannot see any printed text in the photo.",
+    unsure: "Most of the text is unclear. Move closer, hold still and take another photo.",
+    askLabel: "Ask a question about this text",
+    ask: "Ask",
+    asking: "Looking for the answer",
+    notInText: "The text does not say that.",
+    fullText: "Full text",
+  },
 };
 
 export type Strings = typeof en;
@@ -215,6 +231,22 @@ const ur: Strings = {
     match: "رقم پوری ہے۔",
     short: (amount) => `${amount} روپے کم ہیں۔`,
     extra: (amount) => `${amount} روپے زیادہ ہیں۔`,
+  },
+  read: {
+    photoTitle: "لکھائی کی تصویر لیں",
+    advice: "فون کو کاغذ کے اوپر سیدھا رکھیں، تقریباً ایک فٹ کے فاصلے پر۔",
+    looking: "لکھائی پڑھی جا رہی ہے",
+    readAll: "پورا پڑھیں",
+    unclearWord: "غیر واضح",
+    someUnclear: "کچھ حصے واضح نہیں ہیں۔",
+    medicine: "یہ صرف وہی ہے جو لکھا ہوا ہے۔ فارماسسٹ سے ضرور تصدیق کریں۔",
+    noText: "تصویر میں کوئی چھپی ہوئی لکھائی نظر نہیں آ رہی۔",
+    unsure: "زیادہ تر لکھائی واضح نہیں ہے۔ قریب سے، فون ساکن رکھ کر ایک اور تصویر لیں۔",
+    askLabel: "اس لکھائی کے بارے میں سوال پوچھیں",
+    ask: "پوچھیں",
+    asking: "جواب ڈھونڈا جا رہا ہے",
+    notInText: "یہ بات اس لکھائی میں نہیں ہے۔",
+    fullText: "پوری لکھائی",
   },
 };
 

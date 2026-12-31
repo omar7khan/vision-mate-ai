@@ -44,5 +44,8 @@ Tested on 31 December 2026 with the student's free-tier key.
 - Both `gemini-3.8-flash-tts` and `gemini-3.8-flash-lite-tts` returned Urdu audio, in 6.3 and 4.8 seconds.
 - A separate AI model wrote down what it heard. Every word matched the original sentence, but it labelled the language as Hindi, because the two sound alike in simple sentences.
 - This does not prove that the accent is good. An Urdu speaker must listen and judge: [TO FILL].
-- The app uses the lite model, because it is faster and cheaper.
+- Google's reply showed a free limit of 3 requests per minute for `gemini-3.8-flash-lite-tts`.
+- The app uses the lite model first, because it is faster. If that fails, it tries `gemini-3.8-flash-tts`.
+- Speech time, measured once for each length: 90 letters 3.3 s, 180 letters 4.0 s, 290 letters 5.1 s (21 seconds of audio). One request with 345 letters got no answer in 25 seconds.
+- Recent audio is kept in memory while the page is open, so "Repeat" does not use the limit.
 - Short progress messages use only the phone's own voice, to save the free limit.

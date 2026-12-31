@@ -50,3 +50,22 @@ export const cashSchema = z.object({
   confidence,
 });
 export type CashReply = z.infer<typeof cashSchema>;
+
+export const readSchema = z.object({
+  photo_problem: photoProblem,
+  has_text: z.boolean().describe("True if the photo has printed text that can be read."),
+  document_type: z.string().describe("What it is, in the reply language, such as 'Electricity bill'."),
+  summary: z.string().describe("One sentence in the reply language with the most useful facts."),
+  full_text: z
+    .string()
+    .describe("All readable text in its original language, with [unclear] for unreadable parts."),
+  is_medicine: z.boolean().describe("True for a medicine box, bottle, strip, leaflet or prescription."),
+  confidence,
+});
+export type ReadReply = z.infer<typeof readSchema>;
+
+export const askSchema = z.object({
+  found_in_text: z.boolean().describe("True only if the document itself answers the question."),
+  answer: z.string().describe("Short answer in the reply language, or an empty string."),
+});
+export type AskReply = z.infer<typeof askSchema>;

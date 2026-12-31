@@ -44,3 +44,13 @@ This is the text of `cashPrompt` in `lib/prompts.ts`. The comment above it expla
 - The AI lists each note and never adds. Our tested code calculates the total.
 - An unclear note is counted as unreadable, not guessed.
 - The AI must read the printed number, not decide from colour.
+
+## Read and Ask
+
+### Version 1 (written while building the feature, before any photo tests)
+
+There are two prompts, `readPrompt` and `askPrompt`, in `lib/prompts.ts`. The comments above them explain each rule. The main choices are:
+
+- The text is copied exactly, and unreadable parts are marked `[unclear]`.
+- Questions are answered from the copied text only, so the photo is sent once.
+- For medicine, the AI only repeats what is printed. Our code adds the pharmacist reminder.
