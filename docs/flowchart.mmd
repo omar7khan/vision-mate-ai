@@ -1,0 +1,18 @@
+flowchart TD
+    A([User opens the app and picks English or Urdu]) --> C{Feature?}
+    C -->|Find| D[Say, type or tap an item]
+    C -->|Cash| E[Lay the notes flat]
+    C -->|Read| F[Hold phone above the page]
+    D --> G[Take or choose a photo]
+    E --> G
+    F --> G
+    G --> H[Browser shrinks the photo, server checks it]
+    H --> J[Prompt and photo go to Google Gemini]
+    J --> K{Valid reply?}
+    K -->|No| L[Try once more with the backup model. If that fails, show an error]
+    K -->|Yes| N{AI is sure?}
+    N -->|No| O[Ask for another photo]
+    N -->|Yes| P[Our code works out the direction or cash total]
+    P --> Q([Short answer, shown on screen and spoken aloud])
+    Q -->|Read only: ask a question| S[Copied text and question go to Gemini]
+    S -->|Answer| Q

@@ -26,6 +26,13 @@ describe("readAnswer", () => {
     const answer = readAnswer({ ...reply, full_text: "Amount: [unclear]" }, en);
     expect(answer.text).toContain(en.read.someUnclear);
   });
+  it("warns about Urdu numbers, but not about English ones", () => {
+    const urdu = readAnswer({ ...reply, full_text: "شکایت نمبر: ۴۲۱۷" }, en).text;
+    expect(urdu).toContain(en.read.urduNumbers);
+    expect(readAnswer({ ...reply, full_text: "شکایت نمبر: 4217" }, en).text).toContain(en.read.urduNumbers);
+    expect(readAnswer(reply, en).text).not.toContain(en.read.urduNumbers);
+    expect(askAnswer({ found_in_text: true, answer: "۴۲۱۷" }, false, en)).toContain(en.read.urduNumbers);
+  });
   it("always adds the pharmacist reminder for medicine", () => {
     expect(readAnswer({ ...reply, is_medicine: true }, en).text).toContain("pharmacist");
   });

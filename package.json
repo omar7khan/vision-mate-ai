@@ -10,7 +10,8 @@
     "test": "vitest run",
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:key": "node --env-file-if-exists=.env.local scripts/check-key.mjs",
-    "test:photos": "node scripts/test-photos.mjs"
+    "test:photos": "node scripts/test-photos.mjs",
+    "docs:pdf": "node scripts/make-pdf.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.12.0",
@@ -26,6 +27,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "marked": "^18.4.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"

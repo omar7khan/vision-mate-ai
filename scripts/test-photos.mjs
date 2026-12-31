@@ -4,6 +4,7 @@
 //
 //   npm run test:photos -- --label before
 //   npm run test:photos -- --label before --only cash
+//   npm run test:photos -- --label drawn --images docs/images/test-pictures
 //   npm run test:photos -- --url https://your-link.vercel.app --label live
 import fs from "node:fs";
 import path from "node:path";
@@ -22,7 +23,7 @@ const { values: options } = parseArgs({
   },
 });
 
-const PAUSE_MS = 6000; // about 10 requests a minute, to stay inside the free limit
+const PAUSE_MS = 4000; // about 15 requests a minute, to stay inside the free limit
 const QUOTA_WAIT_MS = 61_000;
 
 const load = async (file) => (await runnerImport(path.resolve(file))).module;
@@ -149,10 +150,10 @@ const table = results.map((r) => {
 const when = new Date().toISOString();
 fs.mkdirSync(options.out, { recursive: true });
 const file = path.join(options.out, options.only ? `${options.label}-${options.only}` : options.label);
-fs.writeFileSync(`${file}.json`, JSON.stringify({ when, url: options.url, summary, results }, null, 2));
+fs.writeFileSync(`${file}.json`, JSON.stringify({ when, url: options.url, pictures: options.images, summary, results }, null, 2));
 fs.writeFileSync(
   `${file}.md`,
-  `# Observed results: ${options.label}\n\nRun at ${when} on ${options.url}\n\n**${summary}**\n\n| Case | What was tested | Result | Model | What the app said | Differences |\n| --- | --- | --- | --- | --- | --- |\n${table.join("\n")}\n`,
+  `# Observed results: ${options.label}\n\nRun at ${when} on ${options.url}, with the pictures in \`${options.images}\`\n\n**${summary}**\n\n| Case | What was tested | Result | Model | What the app said | Differences |\n| --- | --- | --- | --- | --- | --- |\n${table.join("\n")}\n`,
 );
 console.log(`Saved ${file}.md and ${file}.json`);
 process.exitCode = count("fail") + count("error") > 0 ? 1 : 0;

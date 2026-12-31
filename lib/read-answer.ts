@@ -4,6 +4,7 @@ import { detectLang, strings, type Strings } from "./i18n";
 import type { AskReply, ReadReply } from "./schemas";
 
 const UNCLEAR = /\[unclear\]/gi;
+const URDU_DIGIT = /[۰-۹]/;
 
 export type ReadAnswer = { text: string; hasText: boolean };
 
@@ -17,6 +18,11 @@ export function readAnswer(reply: ReadReply, t: Strings): ReadAnswer {
 
   const sentences = [`${reply.document_type.trim().replace(/[.۔]$/, "")}${t.cash.stop}`, reply.summary.trim()];
   if (reply.full_text.match(UNCLEAR)) sentences.push(words.someUnclear);
+  // The AI can misread Urdu digits while sounding sure (case R3), so our code always warns.
+  const isUrdu = detectLang(reply.full_text.replace(UNCLEAR, "")) === "ur";
+  if (URDU_DIGIT.test(reply.full_text) || (isUrdu && /\d/.test(reply.full_text))) {
+    sentences.push(words.urduNumbers);
+  }
   if (reply.is_medicine) sentences.push(words.medicine);
   return { text: sentences.join(" "), hasText: true };
 }
@@ -29,6 +35,7 @@ export function fullText(reply: ReadReply): string {
 
 export function askAnswer(reply: AskReply, isMedicine: boolean, t: Strings): string {
   const answer = reply.answer.trim();
-  const text = reply.found_in_text && answer ? answer : t.read.notInText;
+  let text = reply.found_in_text && answer ? answer : t.read.notInText;
+  if (URDU_DIGIT.test(text)) text += ` ${t.read.urduNumbers}`;
   return isMedicine ? `${text} ${t.read.medicine}` : text;
 }

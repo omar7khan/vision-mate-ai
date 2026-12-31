@@ -55,6 +55,32 @@ There are two prompts, `readPrompt` and `askPrompt`, in `lib/prompts.ts`. The co
 - Questions are answered from the copied text only, so the photo is sent once.
 - For medicine, the AI only repeats what is printed. Our code adds the pharmacist reminder.
 
-### Known weakness in version 1, to fix in Phase 8
+### Version 2 of `askPrompt` (after the first full test run, 1 January 2027)
 
-Found on 31 December 2026 with a picture of page 2 of `docs/test-pages.html`, not a real photo. The complaint number is ۴۲۱۷. Four attempts in a row read it wrongly, three times as ۲۲۱۷ and once as ۲۴۱۷, always with "high" confidence. The rest of the notice was read correctly. The prompt already says to check numbers digit by digit, so that rule is not enough for Urdu digits. The prompt was left unchanged, so that the real photo tests can show results before and after the fix.
+Test case R4 failed. The app was set to Urdu and the question was typed in Roman Urdu ("kitni raqam deni hai?"). The answer came back as "Rs 6,480 deni hai." An Urdu voice cannot read Roman letters properly.
+
+| Change | Reason |
+| --- | --- |
+| Rule 8 now says to use the reply language and script even if the question or the document uses another one. | The AI was copying the script of the question. |
+| Added one Urdu example with a Roman Urdu question and an answer in Urdu script. | All the earlier examples were in English. |
+| "Keep amounts, dates and names exactly as printed" became "Keep numbers exactly as printed". | The old wording made the AI copy "Rs", and earlier answers sometimes said "Rs" and "روپے" together. |
+
+After the change, the same question gave "قابل ادائیگی رقم 6,480 روپے ہے۔" Four other questions were also answered correctly in the right script.
+
+### A problem that prompts did not solve: Urdu digits
+
+Test case R3 uses page 2 of `docs/test-pages.html`. Its complaint number is ۴۲۱۷, but the AI reads the ۴ as ۲ and reports "high" confidence. These fixes were tried on the same picture:
+
+| Attempt | Result |
+| --- | --- |
+| Version 1 prompt, with "check numbers digit by digit" | Wrong in 4 of 4 tries |
+| Higher image detail (`resolution: "high"`) | Wrong in 2 of 2 tries |
+| A new rule that explains how ۲, ۳ and ۴ differ | Wrong in 2 of 2 tries |
+| The new rule with higher detail | Wrong in 2 of 2 tries |
+| The new rule, higher detail and more thinking | Wrong in 2 of 2 tries |
+| Asking for each digit as an Urdu word as well | Wrong in 2 of 2 tries |
+| The backup model, `gemini-3.1-flash-lite` | Wrong in 2 of 2 tries |
+
+Four more tries in this comparison returned an error from Google, so they are not counted.
+
+None of these changes helped, so `readPrompt` stays at version 1. Our code now adds a warning whenever a text has Urdu numbers, and asks the user to check important ones with someone. R3 is still recorded as a failed test.
