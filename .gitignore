@@ -1,0 +1,28 @@
+# packages
+/node_modules
+
+# test coverage
+/coverage
+
+# Next.js build output
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets: every env file except the empty example
+.env*
+!.env.example
+*.pem
+
+# private test photos stay on this computer
+/test-images/*
+!/test-images/expected.json
+
+# misc
+.DS_Store
+Thumbs.db
+npm-debug.log*
+.vercel
+.claude/settings.local.json
