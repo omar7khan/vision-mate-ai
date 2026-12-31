@@ -4,7 +4,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 const key = process.env.GEMINI_API_KEY?.trim();
-const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
+const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
 
 const HELP = {
   400: "Google did not accept the key. Copy it again from AI Studio.",
@@ -29,7 +29,7 @@ async function main() {
         store: false,
         generation_config: { thinking_level: "low" },
       },
-      { timeout: 30_000 },
+      { timeout: 30_000, maxRetries: 0 },
     );
     console.log(`The key works. Model: ${model}. Reply: ${reply.output_text?.trim()}`);
   } catch (error) {

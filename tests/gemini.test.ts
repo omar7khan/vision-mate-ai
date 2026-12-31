@@ -1,0 +1,74 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
+
+const create = vi.hoisted(() => vi.fn());
+vi.mock("@google/genai", () => ({
+  GoogleGenAI: class {
+    interactions = { create };
+  },
+}));
+
+import { askGemini, parseReply, toErrorCode } from "../lib/server/gemini";
+
+const schema = z.object({ found: z.boolean() });
+const prompt = { system: "rules", user: "task" };
+
+beforeEach(() => {
+  create.mockReset();
+  vi.stubEnv("GEMINI_API_KEY", "test-value");
+  vi.spyOn(console, "error").mockImplementation(() => {});
+});
+
+describe("parseReply", () => {
+  it("accepts JSON that matches the schema", () => {
+    expect(parseReply('{"found":true}', schema)).toEqual({ found: true });
+  });
+  it("rejects wrong types, broken JSON and empty replies", () => {
+    expect(parseReply('{"found":"yes"}', schema)).toBeNull();
+    expect(parseReply("not json", schema)).toBeNull();
+    expect(parseReply(undefined, schema)).toBeNull();
+  });
+});
+
+describe("toErrorCode", () => {
+  it("recognises each kind of failure", () => {
+    expect(toErrorCode({ status: 429 })).toBe("quota");
+    expect(toErrorCode({ status: 503 })).toBe("busy");
+    expect(toErrorCode({ name: "APIConnectionTimeoutError" })).toBe("timeout");
+    expect(toErrorCode({ status: 400 })).toBe("server");
+  });
+});
+
+describe("askGemini", () => {
+  it("returns a valid reply and never asks Google to store it", async () => {
+    create.mockResolvedValueOnce({ output_text: '{"found":true}' });
+    expect(await askGemini(prompt, schema)).toEqual({ found: true });
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(create.mock.calls[0][0].store).toBe(false);
+  });
+
+  it("tries again once after an invalid reply", async () => {
+    create.mockResolvedValueOnce({ output_text: "oops" });
+    create.mockResolvedValueOnce({ output_text: '{"found":false}' });
+    expect(await askGemini(prompt, schema)).toEqual({ found: false });
+    expect(create).toHaveBeenCalledTimes(2);
+  });
+
+  it("gives a clear error after two invalid replies", async () => {
+    create.mockResolvedValue({ output_text: "oops" });
+    await expect(askGemini(prompt, schema)).rejects.toMatchObject({ code: "invalid_reply" });
+    expect(create).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not repeat the call when the free limit is reached", async () => {
+    create.mockRejectedValue({ status: 429 });
+    await expect(askGemini(prompt, schema)).rejects.toMatchObject({ code: "quota" });
+    expect(create).toHaveBeenCalledTimes(1);
+  });
+
+  it("stops without calling Google when the key is missing", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "");
+    await expect(askGemini(prompt, schema)).rejects.toMatchObject({ code: "server" });
+    expect(create).not.toHaveBeenCalled();
+  });
+});

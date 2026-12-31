@@ -1,7 +1,59 @@
 @import "tailwindcss";
 
-body {
-  background: #ffffff;
-  color: #171717;
-  font-family: Arial, Helvetica, sans-serif;
+/*
+  Colours. Yellow with raised dots is the tactile paving that guides blind
+  people on pavements and station platforms, so it marks the main action.
+  Contrast with text: ink on signal 10:1, white on leaf 8:1, white on sea 10:1.
+*/
+@theme {
+  --color-ink: #14212b;
+  --color-paper: #f5f7f6;
+  --color-signal: #ffc629;
+  --color-leaf: #0b5a3c;
+  --color-sea: #173f5f;
+  --font-latin: var(--font-atkinson), Arial, sans-serif;
+  --font-urdu: var(--font-nastaliq), "Noto Naskh Arabic", Tahoma, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    font-size: 112.5%; /* 1rem = 18px, so no text is smaller than 18px */
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-latin);
+  }
+
+  /* Nastaliq letters slope and need more space between lines. */
+  :lang(ur) {
+    font-family: var(--font-urdu);
+  }
+  :lang(ur),
+  :lang(ur) *:not(:lang(en), :lang(en) *) {
+    line-height: 2 !important; /* large text classes would make it tighter */
+  }
+
+  /* A thick two-colour outline is visible on every background in the app. */
+  :focus-visible {
+    outline: 4px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 10px #ffffff;
+  }
+}
+
+/* A strip of raised dots, like tactile paving. It is never placed behind text. */
+.paving {
+  height: 28px;
+  background: radial-gradient(circle, var(--color-ink) 0 6px, transparent 7px) center / 28px 28px
+    var(--color-signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
