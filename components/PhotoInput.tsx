@@ -13,6 +13,18 @@ type Props = {
   sample?: string;
 };
 
+/**
+ * Waits until the camera sends a real picture. Browsers first report a tiny
+ * placeholder, and a photo taken at that moment would be black.
+ */
+async function waitForPicture(video: HTMLVideoElement) {
+  for (let i = 0; i < 100; i++) {
+    if (video.videoWidth > 100 && video.readyState >= 2) return;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error("The camera sent no picture for 10 seconds");
+}
+
 export function PhotoInput({ onPhoto, onError, sample }: Props) {
   const { t, say } = useApp();
   const video = useRef<HTMLVideoElement>(null);
@@ -36,8 +48,10 @@ export function PhotoInput({ onPhoto, onError, sample }: Props) {
         }
         video.current.srcObject = stream;
         await video.current.play();
+        await waitForPicture(video.current);
         if (!closed) setCamera("ready");
       } catch {
+        stream?.getTracks().forEach((track) => track.stop());
         if (!closed) setCamera("denied");
       }
     }

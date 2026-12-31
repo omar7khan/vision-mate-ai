@@ -57,3 +57,14 @@
     transition: none !important;
   }
 }
+
+/* While the AI works, the dots move along like a path. */
+.paving-moving {
+  animation: paving 0.8s linear infinite;
+}
+
+@keyframes paving {
+  to {
+    background-position: calc(50% + 28px) center;
+  }
+}

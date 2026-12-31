@@ -65,6 +65,41 @@ const en = {
     listening: "Listening. Tap to stop.",
     failed: "I did not hear that. Please try again, or type instead.",
   },
+  result: "Result",
+  photoProblems: {
+    dark: "The photo is too dark. Turn on a light and take another photo.",
+    blurry: "The photo is blurry. Hold the phone still and take another photo.",
+    blocked: "Something is blocking the camera. Check for a finger on the lens, and take another photo.",
+  },
+  find: {
+    question: "What are you looking for?",
+    typeLabel: "Or type an item",
+    next: "Next",
+    checkAgain: "Check again",
+    another: "Find another item",
+    // Each quick choice has the words for the photo step and for the answer.
+    items: {
+      keys: { button: "Keys", subject: "Your keys", verb: "are" },
+      glasses: { button: "Glasses", subject: "Your glasses", verb: "are" },
+      phone: { button: "Phone", subject: "Your phone", verb: "is" },
+      bottle: { button: "Bottle", subject: "Your bottle", verb: "is" },
+      remote: { button: "Remote", subject: "Your remote", verb: "is" },
+      wallet: { button: "Wallet", subject: "Your wallet", verb: "is" },
+    },
+    photoTitle: (item: string) => `Take a photo to find: ${item}`,
+    looking: (item: string) => `Looking for: ${item}`,
+    places: {
+      upper: { left: "on the upper left", centre: "at the top, in the centre", right: "on the upper right" },
+      middle: { left: "on the left", centre: "in the centre", right: "on the right" },
+      lower: { left: "on the lower left", centre: "at the bottom, in the centre", right: "on the lower right" },
+    },
+    foundQuick: (subject: string, verb: string, place: string) => `${subject} ${verb} ${place}.`,
+    foundOther: (name: string, place: string) => `I found ${name}, ${place}.`,
+    comma: ", ",
+    several: (count: number) => `I can see ${count}. This is the clearest one.`,
+    notFound: (name: string) => `I cannot see this in the photo: ${name}.`,
+    unsure: "I am not sure. Move a little closer and take another photo.",
+  },
 };
 
 export type Strings = typeof en;
@@ -105,6 +140,40 @@ const ur: Strings = {
     start: "بولیں",
     listening: "سن رہا ہوں۔ روکنے کے لیے دبائیں۔",
     failed: "آواز سمجھ نہیں آئی۔ دوبارہ بولیں، یا لکھ دیں۔",
+  },
+  result: "نتیجہ",
+  photoProblems: {
+    dark: "تصویر میں اندھیرا ہے۔ بتی جلا کر ایک اور تصویر لیں۔",
+    blurry: "تصویر دھندلی ہے۔ فون کو سیدھا اور ساکن رکھ کر ایک اور تصویر لیں۔",
+    blocked: "کیمرے کے سامنے کچھ آ رہا ہے۔ دیکھ لیں کہ انگلی کیمرے پر نہ ہو، پھر ایک اور تصویر لیں۔",
+  },
+  find: {
+    question: "آپ کیا ڈھونڈ رہے ہیں؟",
+    typeLabel: "یا چیز کا نام لکھیں",
+    next: "آگے",
+    checkAgain: "دوبارہ دیکھیں",
+    another: "دوسری چیز ڈھونڈیں",
+    items: {
+      keys: { button: "چابیاں", subject: "آپ کی چابیاں", verb: "ہیں" },
+      glasses: { button: "عینک", subject: "آپ کی عینک", verb: "ہے" },
+      phone: { button: "فون", subject: "آپ کا فون", verb: "ہے" },
+      bottle: { button: "بوتل", subject: "آپ کی بوتل", verb: "ہے" },
+      remote: { button: "ریموٹ", subject: "آپ کا ریموٹ", verb: "ہے" },
+      wallet: { button: "بٹوہ", subject: "آپ کا بٹوہ", verb: "ہے" },
+    },
+    photoTitle: (item) => `تلاش کے لیے تصویر لیں: ${item}`,
+    looking: (item) => `تلاش جاری ہے: ${item}`,
+    places: {
+      upper: { left: "اوپر بائیں طرف", centre: "اوپر درمیان میں", right: "اوپر دائیں طرف" },
+      middle: { left: "بائیں طرف", centre: "بالکل درمیان میں", right: "دائیں طرف" },
+      lower: { left: "نیچے بائیں طرف", centre: "نیچے درمیان میں", right: "نیچے دائیں طرف" },
+    },
+    foundQuick: (subject, verb, place) => `${subject} ${place} ${verb}۔`,
+    foundOther: (name, place) => `یہ چیز مل گئی: ${name}، ${place}۔`,
+    comma: "، ",
+    several: (count) => `ایسی ${count} چیزیں نظر آ رہی ہیں۔ یہ سب سے واضح ہے۔`,
+    notFound: (name) => `یہ چیز تصویر میں نظر نہیں آ رہی: ${name}۔`,
+    unsure: "مجھے یقین نہیں ہے۔ تھوڑا قریب جا کر ایک اور تصویر لیں۔",
   },
 };
 
