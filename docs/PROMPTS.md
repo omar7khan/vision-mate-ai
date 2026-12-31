@@ -54,3 +54,7 @@ There are two prompts, `readPrompt` and `askPrompt`, in `lib/prompts.ts`. The co
 - The text is copied exactly, and unreadable parts are marked `[unclear]`.
 - Questions are answered from the copied text only, so the photo is sent once.
 - For medicine, the AI only repeats what is printed. Our code adds the pharmacist reminder.
+
+### Known weakness in version 1, to fix in Phase 8
+
+Found on 31 December 2026 with a picture of page 2 of `docs/test-pages.html`, not a real photo. The complaint number is ۴۲۱۷. Four attempts in a row read it wrongly, three times as ۲۲۱۷ and once as ۲۴۱۷, always with "high" confidence. The rest of the notice was read correctly. The prompt already says to check numbers digit by digit, so that rule is not enough for Urdu digits. The prompt was left unchanged, so that the real photo tests can show results before and after the fix.
