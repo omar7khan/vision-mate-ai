@@ -12,8 +12,11 @@ const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const TTS_MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"];
 const TTS_TIMEOUT_MS = 15_000;
 
+// Used for the second attempt. Each model has its own free limit, and one can
+// be busy while the other is not.
+const BACKUP_MODEL = "gemini-3.1-flash-lite";
+
 // Two attempts of 25 seconds fit inside the 60 second limit of each route.
-const ATTEMPTS = 2;
 const TIMEOUT_MS = 25_000;
 
 export type Prompt = {
@@ -53,20 +56,24 @@ export function parseReply<T>(text: string | undefined, schema: z.ZodType<T>): T
   }
 }
 
-/** Sends a prompt, and a photo if there is one, and returns a checked reply. */
+/**
+ * Sends a prompt, and a photo if there is one, and returns a checked reply.
+ * If the first attempt fails, it tries once more with the backup model.
+ */
 export async function askGemini<T>(
   prompt: Prompt,
   schema: z.ZodType<T>,
   photo?: { data: string; mimeType: "image/jpeg" | "image/png" | "image/webp" },
-): Promise<T> {
+): Promise<{ reply: T; model: string }> {
   const client = createClient();
+  const models = [process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL, BACKUP_MODEL];
   let problem: ErrorCode = "server";
 
-  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+  for (const model of models) {
     try {
-      const reply = await client.interactions.create(
+      const response = await client.interactions.create(
         {
-          model: process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL,
+          model,
           store: false, // Google must not keep a stored copy of this interaction
           system_instruction: prompt.system,
           input: [
@@ -84,15 +91,14 @@ export async function askGemini<T>(
         },
         { timeout: TIMEOUT_MS, maxRetries: 0 },
       );
-      const parsed = parseReply(reply.output_text, schema);
-      if (parsed) return parsed;
+      const reply = parseReply(response.output_text, schema);
+      if (reply) return { reply, model };
       problem = "invalid_reply";
     } catch (error) {
       problem = toErrorCode(error);
-      // Only a busy service is worth a second try. The message has no user content.
-      console.error(`Gemini call failed: ${problem}`);
-      if (problem !== "busy") break;
     }
+    console.error(`Gemini call failed with ${model}: ${problem}`); // no user content in the log
+    if (problem === "server") break; // our own mistake, so another try cannot help
   }
   throw new AppError(problem);
 }

@@ -38,6 +38,8 @@ Tested on 31 December 2026 with the student's free-tier key.
 - `gemini-3.8-flash` failed on all 5 recorded attempts: 4 "high demand" errors (status 503), and 1 attempt with no answer in 50 seconds.
 - `gemini-3.5-flash-lite` answered the same request in 1.6 seconds.
 - The app therefore uses `gemini-3.5-flash-lite`. `GEMINI_MODEL` can change this without changing code.
+- While trying the test script with drawn pictures, one of the 21 cases ended with a "busy" error from Google, and one with a dropped internet connection. If the first attempt fails, the app now makes its second attempt with `gemini-3.1-flash-lite`, which is also free and accepts photos.
+- Sending many questions in the same minute gave "free limit reached" errors. Google shows the exact limits at aistudio.google.com/rate-limit.
 
 ## Urdu text-to-speech test
 

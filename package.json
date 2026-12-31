@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "check:secrets": "node scripts/check-secrets.mjs",
-    "check:key": "node --env-file-if-exists=.env.local scripts/check-key.mjs"
+    "check:key": "node --env-file-if-exists=.env.local scripts/check-key.mjs",
+    "test:photos": "node scripts/test-photos.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.12.0",

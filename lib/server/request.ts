@@ -37,6 +37,11 @@ export async function handle(
   }
 }
 
+/** Sends the AI's checked reply. The header shows which model answered, for our tests. */
+export function aiResponse({ reply, model }: { reply: unknown; model: string }): Response {
+  return Response.json(reply, { headers: { "X-AI-Model": model, "Cache-Control": "no-store" } });
+}
+
 export async function readForm(request: Request): Promise<FormData> {
   try {
     return await request.formData();

@@ -42,7 +42,7 @@ describe("toErrorCode", () => {
 describe("askGemini", () => {
   it("returns a valid reply and never asks Google to store it", async () => {
     create.mockResolvedValueOnce({ output_text: '{"found":true}' });
-    expect(await askGemini(prompt, schema)).toEqual({ found: true });
+    expect((await askGemini(prompt, schema)).reply).toEqual({ found: true });
     expect(create).toHaveBeenCalledTimes(1);
     expect(create.mock.calls[0][0].store).toBe(false);
   });
@@ -50,7 +50,7 @@ describe("askGemini", () => {
   it("tries again once after an invalid reply", async () => {
     create.mockResolvedValueOnce({ output_text: "oops" });
     create.mockResolvedValueOnce({ output_text: '{"found":false}' });
-    expect(await askGemini(prompt, schema)).toEqual({ found: false });
+    expect((await askGemini(prompt, schema)).reply).toEqual({ found: false });
     expect(create).toHaveBeenCalledTimes(2);
   });
 
@@ -60,9 +60,23 @@ describe("askGemini", () => {
     expect(create).toHaveBeenCalledTimes(2);
   });
 
-  it("does not repeat the call when the free limit is reached", async () => {
+  it.each([429, 503])("uses the backup model after status %i", async (status) => {
+    create.mockRejectedValueOnce({ status });
+    create.mockResolvedValueOnce({ output_text: '{"found":true}' });
+    const { model } = await askGemini(prompt, schema);
+    expect(create.mock.calls[0][0].model).not.toBe(model);
+    expect(create.mock.calls[1][0].model).toBe(model);
+  });
+
+  it("reports the free limit when both models have reached it", async () => {
     create.mockRejectedValue({ status: 429 });
     await expect(askGemini(prompt, schema)).rejects.toMatchObject({ code: "quota" });
+    expect(create).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not try again after a mistake in our own request", async () => {
+    create.mockRejectedValue({ status: 400 });
+    await expect(askGemini(prompt, schema)).rejects.toMatchObject({ code: "server" });
     expect(create).toHaveBeenCalledTimes(1);
   });
 

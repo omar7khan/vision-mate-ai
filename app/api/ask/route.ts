@@ -2,7 +2,7 @@
 import { askPrompt } from "@/lib/prompts";
 import { askSchema } from "@/lib/schemas";
 import { askGemini } from "@/lib/server/gemini";
-import { handle, readForm, readLang, readText } from "@/lib/server/request";
+import { aiResponse, handle, readForm, readLang, readText } from "@/lib/server/request";
 
 export const maxDuration = 60;
 
@@ -11,6 +11,6 @@ export async function POST(request: Request) {
     const form = await readForm(request);
     const text = readText(form, "text", 20_000);
     const question = readText(form, "question", 300);
-    return Response.json(await askGemini(askPrompt(text, question, readLang(form)), askSchema));
+    return aiResponse(await askGemini(askPrompt(text, question, readLang(form)), askSchema));
   });
 }
