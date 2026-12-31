@@ -49,3 +49,13 @@ Tested on 31 December 2026 with the student's free-tier key.
 - Speech time, measured once for each length: 90 letters 3.3 s, 180 letters 4.0 s, 290 letters 5.1 s (21 seconds of audio). One request with 345 letters got no answer in 25 seconds.
 - Recent audio is kept in memory while the page is open, so "Repeat" does not use the limit.
 - Short progress messages use only the phone's own voice, to save the free limit.
+
+## Interface checks
+
+Done on 31 December 2026 with the production build on a computer, using headless Chrome and simulated AI replies. This is not a test on a real phone or with a real screen reader: [TO FILL after Checkpoint 3].
+
+- 60 screens checked: 10 screens, in English and Urdu, at widths of 320, 375 and 1280 px.
+- Checks: axe-core rules for WCAG A and AA, touch targets of at least 56 px, text of at least 18 px, no sideways scrolling, and the correct reading direction.
+- Result: no problems found. Planted faults were caught, which shows that the checks work.
+- The home screen and the item choice screen work with Tab and Enter only, with visible focus.
+- The service worker saved only `offline.html`.

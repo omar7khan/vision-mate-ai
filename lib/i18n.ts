@@ -137,6 +137,54 @@ const en = {
     notInText: "The text does not say that.",
     fullText: "Full text",
   },
+  helpScreen: {
+    title: "Help",
+    sections: [
+      {
+        heading: "Add to home screen: Android",
+        steps: [
+          "Open this site in Chrome.",
+          "Tap the three-dot menu at the top right.",
+          "Tap Add to Home screen, then tap Install.",
+        ],
+      },
+      {
+        heading: "Add to home screen: iPhone",
+        steps: [
+          "Open this site in Safari.",
+          "Tap the Share button.",
+          "Scroll down, tap Add to Home Screen, then tap Add.",
+        ],
+      },
+      {
+        heading: "Using TalkBack or VoiceOver",
+        steps: [
+          "Turn the app voice off with the Voice button at the top, so two voices do not speak together.",
+          "Results are still announced by your screen reader.",
+        ],
+      },
+      {
+        heading: "Your privacy",
+        steps: [
+          "This app does not save your photos.",
+          "Photos and questions are sent to Google's AI service to get an answer.",
+          "On the free tier, Google may use this data to improve its products.",
+          "Your voice is turned into text by your browser, which may send it to Google or Apple.",
+          "Text may be sent to Google to create speech, if your phone has no voice for the language.",
+          "Do not photograph ID cards or bank cards.",
+        ],
+      },
+      {
+        heading: "What this app cannot do",
+        steps: [
+          "It can make mistakes. Check important information with a person you trust.",
+          "It is not a walking or mobility aid. Do not use it to move around safely.",
+          "It cannot check if a banknote is genuine.",
+          "It does not give medical advice. Ask a pharmacist or doctor.",
+        ],
+      },
+    ],
+  },
 };
 
 export type Strings = typeof en;
@@ -247,6 +295,54 @@ const ur: Strings = {
     asking: "جواب ڈھونڈا جا رہا ہے",
     notInText: "یہ بات اس لکھائی میں نہیں ہے۔",
     fullText: "پوری لکھائی",
+  },
+  helpScreen: {
+    title: "مدد",
+    sections: [
+      {
+        heading: "ہوم اسکرین پر لگائیں: اینڈرائیڈ",
+        steps: [
+          "یہ سائٹ کروم میں کھولیں۔",
+          "اوپر تین نقطوں والا مینو دبائیں۔",
+          "Add to Home screen دبائیں، پھر Install دبائیں۔",
+        ],
+      },
+      {
+        heading: "ہوم اسکرین پر لگائیں: آئی فون",
+        steps: [
+          "یہ سائٹ سفاری میں کھولیں۔",
+          "Share کا بٹن دبائیں۔",
+          "نیچے جا کر Add to Home Screen دبائیں، پھر Add دبائیں۔",
+        ],
+      },
+      {
+        heading: "ٹاک بیک یا وائس اوور کے ساتھ",
+        steps: [
+          "اوپر آواز والے بٹن سے ایپ کی آواز بند کر دیں، تاکہ دو آوازیں ایک ساتھ نہ بولیں۔",
+          "نتیجہ پھر بھی آپ کا اسکرین ریڈر سنائے گا۔",
+        ],
+      },
+      {
+        heading: "آپ کی رازداری",
+        steps: [
+          "یہ ایپ آپ کی تصاویر محفوظ نہیں کرتی۔",
+          "جواب کے لیے تصاویر اور سوال گوگل کی اے آئی سروس کو بھیجے جاتے ہیں۔",
+          "مفت استعمال میں گوگل یہ ڈیٹا اپنی سروسز بہتر بنانے کے لیے استعمال کر سکتا ہے۔",
+          "آپ کی آواز کو آپ کا براؤزر لکھائی میں بدلتا ہے، اور اسے گوگل یا ایپل کو بھیج سکتا ہے۔",
+          "اگر فون میں اس زبان کی آواز نہ ہو تو آواز بنانے کے لیے لکھائی گوگل کو بھیجی جا سکتی ہے۔",
+          "شناختی کارڈ یا بینک کارڈ کی تصویر نہ لیں۔",
+        ],
+      },
+      {
+        heading: "یہ ایپ کیا نہیں کر سکتی",
+        steps: [
+          "یہ غلطی کر سکتی ہے۔ اہم معلومات کسی قابلِ اعتماد شخص سے ضرور پوچھ لیں۔",
+          "یہ چلنے پھرنے میں مدد کے لیے نہیں ہے۔ راستہ دیکھنے کے لیے استعمال نہ کریں۔",
+          "یہ نہیں بتا سکتی کہ نوٹ اصلی ہے یا نقلی۔",
+          "یہ طبی مشورہ نہیں دیتی۔ فارماسسٹ یا ڈاکٹر سے پوچھیں۔",
+        ],
+      },
+    ],
   },
 };
 

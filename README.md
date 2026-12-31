@@ -2,7 +2,7 @@
 
 An Urdu and English voice assistant for everyday tasks, for people with visual impairments.
 
-A course project by Omar Khan, BCS 7th Semester, Section A. The app is being built in phases; see `claude-code-prompt.md` for the plan.
+A course project by Omar Khan, BCS 7th Semester, Section A. The three features are Find My Item, Cash Checker, and Read and Ask.
 
 ## Run it on your computer
 
