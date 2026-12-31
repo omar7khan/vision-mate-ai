@@ -2,15 +2,25 @@
 
 There are 21 cases, seven for each feature. They cover normal, difficult and failure inputs. The same cases are in `test-images/expected.json`, where the test script reads them. The photos are described in `docs/PHOTO_GUIDE.md`.
 
-**Status: [TO FILL].** These cases have not been run with real photos yet. The observed results will be saved in `docs/test-results/` and summarised here in Phase 8.
+## Status
+
+The cases were run on 1 January 2027 (Pakistan time) on the public link, with **computer-drawn pictures** from `docs/images/test-pictures/`. The AI replies are real, but the pictures are not photos.
+
+| Run | Passed | Failed | Full results |
+| --- | --- | --- | --- |
+| Before the changes | 19 of 21 | R3, R4 | `docs/test-results/drawn-before.md` |
+| After the changes | 20 of 21 | R3 | `docs/test-results/drawn-after.md` |
+
+Results with real photos: [TO FILL]. The photos to take are listed in `docs/PHOTO_GUIDE.md`.
 
 ## How to run them
 
-1. Put the photos in `test-images/`.
-2. Start the app with `npm run dev`.
-3. In a second terminal, run `npm run test:photos -- --label before`.
+1. Start the app with `npm run dev`.
+2. In a second terminal, run one of these commands:
+   - drawn pictures: `npm run test:photos -- --label drawn --images docs/images/test-pictures`
+   - your own photos in `test-images/`: `npm run test:photos -- --label photos`
 
-The script sends each photo to the real AI, about one request every 6 seconds, so that it stays inside the free limit. A full run takes about 3 minutes. A missing photo is reported as "not run", never as a pass. Cases with the same photo, language and item share one AI reply.
+The script sends about one request every 4 seconds, to stay inside the free limit. A full run takes about two minutes. A missing photo is reported as "not run", never as a pass. Cases with the same photo, language and item share one AI reply.
 
 ## Find My Item
 

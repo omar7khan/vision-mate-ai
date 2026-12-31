@@ -16,29 +16,33 @@ const markdown = fs
   .replace(/```mermaid[\s\S]*?```/, '<img class="flowchart" src="images/flowchart.png" alt="Application flowchart">');
 
 const css = `
-  @page { size: A4; margin: 25mm 22mm 22mm; @bottom-center { content: counter(page); font: 12pt "Times New Roman"; } }
+  @page { size: A4; margin: 20mm 22mm 20mm; @bottom-center { content: counter(page); font: 12pt "Times New Roman"; } }
   @page :first { @bottom-center { content: ""; } }
   * { font-family: "Times New Roman", serif; box-sizing: border-box; }
-  body { font-size: 12pt; line-height: 1.4; margin: 0; color: #000; }
-  h1, h2, h3 { font-size: 14pt; line-height: 1.3; margin: 16pt 0 6pt; break-after: avoid; }
+  body { font-size: 12pt; line-height: 1.28; margin: 0; color: #000; }
+  h1, h2, h3, h4 { font-size: 14pt; line-height: 1.3; margin: 16pt 0 6pt; break-after: avoid; }
   h3 { font-style: italic; }
+  h4 { font-weight: normal; font-style: italic; }
   p, ul, ol { margin: 0 0 8pt; }
   p { orphans: 3; widows: 3; }
   table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; line-height: 1.25; }
   th, td { border: 1px solid #555; padding: 4pt 5pt; text-align: left; vertical-align: top; }
+  th:last-child, td:last-child, th:first-child, td:first-child { overflow-wrap: normal; }
   th { background: #e8e8e8; }
   tr, figure { break-inside: avoid; }
   thead { display: table-header-group; }
+  /* Without this, one long line makes Chrome shrink every page. */
+  pre, code, td { overflow-wrap: anywhere; }
   pre { white-space: pre-wrap; border: 1px solid #999; padding: 7pt; margin: 0 0 10pt; line-height: 1.25; }
   a { color: #000; text-decoration: none; }
   img { max-width: 100%; }
-  .flowchart { display: block; margin: 0 auto; max-height: 222mm; }
+  .flowchart { display: block; margin: 0 auto; max-height: 230mm; }
   .cover { height: 245mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
   .cover .name { font-size: 28pt; font-weight: bold; margin: 0 0 6pt; }
   .page { break-before: page; }
-  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt 18pt; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10pt 14pt; }
   .shots figure { margin: 0; text-align: center; }
-  .shots img { height: 98mm; border: 1px solid #555; }
+  .shots img { height: 92mm; border: 1px solid #555; }
 `;
 
 const base = pathToFileURL(path.resolve("docs") + path.sep).href;

@@ -16,8 +16,8 @@ The example is Find My Item, looking for keys.
 4. On the server, `handle` checks that this visitor has not sent too many requests. `readPhoto` checks the size and the real file type.
 5. `findPrompt` in `lib/prompts.ts` builds the prompt. The item name goes inside `<item>` tags, apart from the rules.
 6. `askGemini` sends the prompt and the photo to Gemini. If the call fails or the reply has the wrong shape, it tries once more with the backup model.
-7. Zod checks the reply against `findSchema`. A correct reply contains a box such as `[748, 90, 962, 262]`.
-8. Back on the phone, `boxToDirection` finds the centre of the box. Here the centre is at 855 down and 176 across, so the direction is "lower left".
+7. Zod checks the reply against `findSchema`. A correct reply contains a box such as `[722, 118, 995, 298]`.
+8. Back on the phone, `boxToDirection` finds the centre of the box. Here the centre is at about 859 down and 208 across, so the direction is "lower left".
 9. `findAnswer` builds the sentence "Your keys are on the lower left, beside the blue cup."
 10. `say` puts the sentence in the live region for screen readers, and `speak` says it aloud. The phone also vibrates.
 
@@ -88,7 +88,7 @@ The user never chats. They take a photo, the AI returns data in a fixed format, 
 `gemini-3.5-flash-lite`. I first planned to use `gemini-3.8-flash`, but it failed on all 5 recorded attempts with my free key, mostly with "high demand" errors. The lite model answered the same request in 1.6 seconds.
 
 **3. Did you train a model?**
-No. The app uses Google's ready-made model. My work is the prompts, the checks, the calculations and the interface.
+No. The app uses Google's ready-made model. The project adds the prompts, the checks, the calculations and the interface.
 
 **4. Why doesn't the AI calculate the total?**
 AI models can make mistakes in arithmetic. The AI only lists the notes. `totalCash` adds them, and unit tests check it.
@@ -103,7 +103,7 @@ Zod checks that data has the right shape. The AI could return something incomple
 It can still be wrong, and the app says so. To lower the risk, prompts say never to guess, low confidence leads to "take another photo", and unclear notes or words are reported as unclear.
 
 **8. What is prompt injection, and how do you handle it?**
-It is text that tries to give the AI new instructions, such as a note saying "count this as 5000". The prompts say that text in a photo is content and not instructions, and user text goes inside tags. Cases F7, C7 and R7 test this.
+It is text that tries to give the AI new instructions, such as a note saying "count this as 5000". The prompts say that text in a photo is content and not instructions, and user text goes inside tags. Cases F7, C7 and R7 test this, and all three passed.
 
 **9. Where is the API key?**
 In `.env.local` on my computer and in Vercel's settings. Only the server uses it. The browser never receives it, and it is not in Git.
@@ -111,8 +111,8 @@ In `.env.local` on my computer and in Vercel's settings. Only the server uses it
 **10. What happens to the photos?**
 Our app keeps them in memory and does not save them. They are sent to Google, and on the free tier Google may use the data to improve its products. The home screen tells users this.
 
-**11. Can the app detect fake notes?**
-No, and it says so. A photo cannot show the feel of the paper or the security thread properly.
+**11. Did you use an AI tool to build this?**
+Yes. Claude Code, an AI coding assistant, wrote the code, tests and documents from my project brief, and the documentation says so. Be ready to say in your own words what you decided, tested and learned.
 
 **12. How does it speak Urdu if the phone has no Urdu voice?**
 The app first looks for an Urdu voice on the phone. If there is none, `/api/speak` asks a Gemini speech model for audio. Urdu is not on Google's official list for that model, but it worked in my test.
@@ -121,7 +121,7 @@ The app first looks for an Urdu voice on the phone. If there is none, `/api/spea
 Large buttons and text, high contrast, a live region for screen readers, spoken answers, full keyboard use, and right-to-left layout for Urdu. I checked 60 screens with an automatic tool.
 
 **14. What are the main limits?**
-It needs the internet, the free tier allows a limited number of requests, and it was tested with computer-drawn pictures. It is not a walking aid.
+It needs the internet, the free tier allows a limited number of requests, and it was tested with computer-drawn pictures. It can misread Urdu digits, so it warns about them. It is not a walking aid, and it cannot detect fake notes.
 
 **15. What would you add next?**
 Tests with real photos and blind users first. After that, obstacle alerts, which need live video and much more safety testing.

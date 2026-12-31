@@ -1,5 +1,7 @@
 # Photos to take
 
+The project was first tested with computer-drawn pictures. Use this list to repeat the tests with real photos.
+
 Use these exact file names, all in small letters, ending in `.jpg`. Put the test photos in the `test-images` folder. They stay on your computer and are never uploaded to GitHub, but the test script does send them to Google's AI service.
 
 **Do not photograph** ID cards, bank cards, faces, private letters, or anything with a home address.
@@ -30,6 +32,8 @@ Open `docs/test-pages.html` in a browser first. It has 5 invented pages. Print t
 If you do not have the same notes, use others and tell me which ones. The expected totals must match the photo.
 
 ## Sample photos for the evaluator (3)
+
+The site now uses three drawn pictures. Real photos with the same names can replace them.
 
 These go in the `public/samples` folder. **They will be public on the website**, so check them carefully.
 

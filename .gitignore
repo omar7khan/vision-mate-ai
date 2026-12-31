@@ -20,6 +20,9 @@ next-env.d.ts
 /test-images/*
 !/test-images/expected.json
 
+# files collected for handing in
+/submission/
+
 # misc
 .DS_Store
 Thumbs.db

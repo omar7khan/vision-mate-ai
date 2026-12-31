@@ -53,4 +53,5 @@ Do not build: obstacle detection, navigation, live video, face recognition, mode
 - `npm run build`: production build
 - `npm run check:secrets`: look for keys, env files and private photos in Git, including history
 - `npm run check:key`: make one small Gemini call to confirm that the key works
+- `npm run docs:pdf`: make the PDF from `docs/DOCUMENTATION.md` (needs Google Chrome)
 - `npm run test:photos -- --label NAME`: run the photo tests in `test-images/` against the real AI (start the app first, or add `--url`)
